@@ -1,0 +1,39 @@
+{
+	"name": "trafficflowhq/redirects",
+	"description": "Path-based 301, 302 and 410 redirects with an admin page.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "TrafficFlow GmbH",
+			"homepage": "https://trafficflow.ch"
+		}
+	],
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/trafficflowhq/dev-toolbox"
+		}
+	],
+	"require-dev": {
+		"php-stubs/wp-cli-stubs": "^2.11",
+		"trafficflowhq/dev-toolbox": "1.0.1"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"pestphp/pest-plugin": true,
+			"phpstan/extension-installer": true
+		},
+		"platform": {
+			"php": "8.3"
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"lint:php": "phpcs",
+		"phpcbf": "phpcbf",
+		"phpstan": "phpstan analyse --memory-limit=1G",
+		"test:php": "pest"
+	}
+}

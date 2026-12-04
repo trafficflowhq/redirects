@@ -1,0 +1,16 @@
+/.git
+/.github
+/.editorconfig
+/.gitignore
+/.distignore
+/.phpunit.cache
+/vendor
+/tests
+/dist
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/phpstan.neon.dist
+/phpstan-baseline.neon
+/phpunit.xml.dist
+/README.md

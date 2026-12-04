@@ -1,5 +1,55 @@
 # Redirects
 
-Path-based 301, 302 and 410 redirects with an admin page, for every domain of one WordPress install.
+Path-based 301, 302, 307 and 410 redirects with an admin page, for every domain of one WordPress install.
 
-Licence: GPL-2.0-or-later. See [LICENSE](LICENSE).
+## Requirements
+
+- WordPress 6.5+
+- PHP 7.4+
+
+## Features
+
+- **Path-based rules:** a rule matches the request path, so it works on every domain the install serves.
+- **Exact paths and regular expressions:** a regex target may use back-references such as `$1`.
+- **410 Gone:** leave the target empty and choose `410`.
+- **Admin page:** `Tools` → `Redirects` lists, searches, adds, edits and deletes rules.
+- **Yoast import:** a one-time import of the redirects Yoast SEO Premium still keeps in the database, from the admin page or with WP-CLI:
+
+    ```bash
+    wp kn redirects import
+    ```
+
+The rules live in the option `kn_redirects`, so each site keeps its own list. Every redirect the plugin sends carries the header `X-KN-Redirect`.
+
+## Development
+
+Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/dev-toolbox) at `v1.0.1`.
+
+```bash
+composer install
+```
+
+```bash
+composer lint:php && composer phpstan && composer test:php
+```
+
+The code came from the kingnature repo with version 1.0.0. Its lint findings from that day are frozen, so only new code must pass every rule: per rule in `phpcs.xml.dist` and in `phpstan-baseline.neon`. When you fix a finding, remove it from the frozen list.
+
+## Release
+
+1. Raise `Version:` in the plugin header in a PR.
+2. After the merge, tag the merge commit with the same version:
+
+    ```bash
+    git tag v1.0.1
+    ```
+
+    ```bash
+    git push origin v1.0.1
+    ```
+
+3. The release workflow builds `kingnature-redirects.zip` and attaches it to the GitHub release. Each shop takes it in its own update PR. Never change the plugin inside a shop repo.
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).

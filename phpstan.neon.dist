@@ -1,0 +1,9 @@
+includes:
+	- vendor/trafficflowhq/dev-toolbox/phpstan/base.neon
+	- phpstan-baseline.neon
+
+parameters:
+	paths:
+		- kingnature-redirects.php
+	scanFiles:
+		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php

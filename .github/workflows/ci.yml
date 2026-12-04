@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [trunk]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: trafficflowhq/dev-toolbox/.github/workflows/lint.yml@v1.0.1
+  test:
+    uses: trafficflowhq/dev-toolbox/.github/workflows/test.yml@v1.0.1
+  build:
+    uses: trafficflowhq/dev-toolbox/.github/workflows/release.yml@v1.0.1
+    permissions:
+      contents: write
+    with:
+      slug: kingnature-redirects
+      main-file: kingnature-redirects.php
+      dry-run: true

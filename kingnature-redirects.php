@@ -4,6 +4,8 @@
  * Description: Lightweight, path-based 301/302/410 redirect manager with an admin UI. Host-agnostic — rules match on the request path, so they apply to every domain served by this install (kingnature.ch and the .de alias). Includes a one-time importer for legacy Yoast redirects.
  * Version: 1.0.0
  * Author: TrafficFlow
+ * License: GPL-2.0-or-later
+ * Update URI: false
  *
  * @package kingnature
  */
