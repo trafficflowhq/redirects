@@ -4,128 +4,9 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b79373f95795d1ea8127331528d2d600",
+    "content-hash": "165c59c2b996adf37532c2a10ed27b60",
     "packages": [],
     "packages-dev": [
-        {
-            "name": "antecedent/patchwork",
-            "version": "2.2.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/antecedent/patchwork.git",
-                "reference": "d588654e5c1304810b038db2b5c98d39b6f76c61"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/antecedent/patchwork/zipball/d588654e5c1304810b038db2b5c98d39b6f76c61",
-                "reference": "d588654e5c1304810b038db2b5c98d39b6f76c61",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.1.0"
-            },
-            "require-dev": {
-                "phpcompatibility/php-compatibility": "^10.0.0@alpha",
-                "phpunit/phpunit": ">=4",
-                "squizlabs/php_codesniffer": "^3.13.5 || ^4.0"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ignas Rudaitis",
-                    "email": "ignas.rudaitis@gmail.com"
-                }
-            ],
-            "description": "Method redefinition (monkey-patching) functionality for PHP.",
-            "homepage": "https://antecedent.github.io/patchwork/",
-            "keywords": [
-                "aop",
-                "aspect",
-                "interception",
-                "monkeypatching",
-                "redefinition",
-                "runkit",
-                "testing"
-            ],
-            "support": {
-                "issues": "https://github.com/antecedent/patchwork/issues",
-                "source": "https://github.com/antecedent/patchwork/tree/2.2.6"
-            },
-            "time": "2026-11-25T15:28:12+00:00"
-        },
-        {
-            "name": "brain/monkey",
-            "version": "2.8.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Brain-WP/BrainMonkey.git",
-                "reference": "7a7aa42265247fae63e38eebd9d6512a499238a2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Brain-WP/BrainMonkey/zipball/7a7aa42265247fae63e38eebd9d6512a499238a2",
-                "reference": "7a7aa42265247fae63e38eebd9d6512a499238a2",
-                "shasum": ""
-            },
-            "require": {
-                "antecedent/patchwork": "^2.2.5",
-                "mockery/mockery": "~1.3.6 || ~1.4.4 || ~1.5.1 || ^1.6.13",
-                "php": ">=7.2.0"
-            },
-            "require-dev": {
-                "phpcompatibility/php-compatibility": "^10.0.0@alpha",
-                "phpunit/phpunit": "^8.5.52 || ^9.6.34"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.x-dev",
-                    "dev-version/1": "1.x-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "inc/api.php"
-                ],
-                "psr-4": {
-                    "Brain\\Monkey\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Giuseppe Mazzapica",
-                    "email": "giuseppe.mazzapica@gmail.com",
-                    "homepage": "https://gmazzap.me",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Mocking utility for PHP functions and WordPress plugin API",
-            "keywords": [
-                "Monkey Patching",
-                "interception",
-                "mock",
-                "mock functions",
-                "mockery",
-                "patchwork",
-                "redefinition",
-                "runkit",
-                "test",
-                "testing"
-            ],
-            "support": {
-                "issues": "https://github.com/Brain-WP/BrainMonkey/issues",
-                "source": "https://github.com/Brain-WP/BrainMonkey"
-            },
-            "time": "2026-11-24T10:42:26+00:00"
-        },
         {
             "name": "brianium/paratest",
             "version": "v7.8.6",
@@ -497,61 +378,6 @@
             "time": "2026-12-04T01:02:35+00:00"
         },
         {
-            "name": "hamcrest/hamcrest-php",
-            "version": "v3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/hamcrest/hamcrest-php.git",
-                "reference": "b61cd040da1a4925bc90a51c074f5297e7c0fa52"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/hamcrest/hamcrest-php/zipball/b61cd040da1a4925bc90a51c074f5297e7c0fa52",
-                "reference": "b61cd040da1a4925bc90a51c074f5297e7c0fa52",
-                "shasum": ""
-            },
-            "require": {
-                "ext-ctype": "*",
-                "ext-dom": "*",
-                "php": "^7.4|^8.0"
-            },
-            "replace": {
-                "cordoval/hamcrest-php": "*",
-                "davedevelopment/hamcrest-php": "*",
-                "kodova/hamcrest-php": "*"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/php-file-iterator": "^1.4 || ^2.0 || ^3.0",
-                "phpunit/phpunit": "^4.8.36 || ^5.7 || ^6.5 || ^7.0 || ^8.0 || ^9.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.0-dev"
-                }
-            },
-            "autoload": {
-                "classmap": [
-                    "hamcrest"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "description": "This is the PHP port of Hamcrest Matchers",
-            "keywords": [
-                "test"
-            ],
-            "support": {
-                "issues": "https://github.com/hamcrest/hamcrest-php/issues",
-                "source": "https://github.com/hamcrest/hamcrest-php/tree/v3.0.0"
-            },
-            "time": "2026-03-17T11:56:53+00:00"
-        },
-        {
             "name": "jean85/pretty-package-versions",
             "version": "2.1.1",
             "source": {
@@ -610,88 +436,6 @@
                 "source": "https://github.com/Jean85/pretty-package-versions/tree/2.1.1"
             },
             "time": "2025-03-19T14:43:43+00:00"
-        },
-        {
-            "name": "mockery/mockery",
-            "version": "1.6.15",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/mockery/mockery.git",
-                "reference": "967a801bd188989a5669bd280f252d51c0fdc9ee"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/mockery/mockery/zipball/967a801bd188989a5669bd280f252d51c0fdc9ee",
-                "reference": "967a801bd188989a5669bd280f252d51c0fdc9ee",
-                "shasum": ""
-            },
-            "require": {
-                "hamcrest/hamcrest-php": "^2.0 || ^3.0",
-                "php": ">=7.3"
-            },
-            "conflict": {
-                "phpunit/phpunit": "<8.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^9.6.36",
-                "symplify/easy-coding-standard": "^13.2.17"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "library/helpers.php",
-                    "library/Mockery.php"
-                ],
-                "psr-4": {
-                    "Mockery\\": "library/Mockery"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Pádraic Brady",
-                    "email": "padraic.brady@gmail.com",
-                    "homepage": "https://github.com/padraic",
-                    "role": "Author"
-                },
-                {
-                    "name": "Dave Marshall",
-                    "email": "dave.marshall@atstsolutions.co.uk",
-                    "homepage": "https://davedevelopment.co.uk",
-                    "role": "Developer"
-                },
-                {
-                    "name": "Nathanael Esayeas",
-                    "email": "nathanael.esayeas@protonmail.com",
-                    "homepage": "https://github.com/ghostwriter",
-                    "role": "Lead Developer"
-                }
-            ],
-            "description": "Mockery is a simple yet flexible PHP mock object framework",
-            "homepage": "https://github.com/mockery/mockery",
-            "keywords": [
-                "BDD",
-                "TDD",
-                "library",
-                "mock",
-                "mock objects",
-                "mockery",
-                "stub",
-                "test",
-                "test double",
-                "testing"
-            ],
-            "support": {
-                "docs": "https://docs.mockery.io/",
-                "issues": "https://github.com/mockery/mockery/issues",
-                "rss": "https://github.com/mockery/mockery/releases.atom",
-                "security": "https://github.com/mockery/mockery/security/advisories",
-                "source": "https://github.com/mockery/mockery"
-            },
-            "time": "2026-08-19T19:37:52+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -4959,21 +4703,20 @@
             "time": "2025-11-17T20:03:58+00:00"
         },
         {
-            "name": "trafficflowhq/dev-toolbox",
-            "version": "v1.0.1",
+            "name": "trafficflowhq/trafficflow-dev-toolbox",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/trafficflowhq/dev-toolbox.git",
-                "reference": "cd972b40dd285c9459e046a80775c06c56f7aef6"
+                "url": "https://github.com/trafficflowhq/trafficflow-dev-toolbox.git",
+                "reference": "52b3b3c307747401d2be7ba3d7e38e765ce413d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/trafficflowhq/dev-toolbox/zipball/cd972b40dd285c9459e046a80775c06c56f7aef6",
-                "reference": "cd972b40dd285c9459e046a80775c06c56f7aef6",
+                "url": "https://api.github.com/repos/trafficflowhq/trafficflow-dev-toolbox/zipball/52b3b3c307747401d2be7ba3d7e38e765ce413d6",
+                "reference": "52b3b3c307747401d2be7ba3d7e38e765ce413d6",
                 "shasum": ""
             },
             "require": {
-                "brain/monkey": "^2.6",
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
                 "pestphp/pest": "^3.0",
                 "php": ">=8.2",
@@ -4986,11 +4729,6 @@
                 "wp-coding-standards/wpcs": "^3.1"
             },
             "type": "phpcodesniffer-standard",
-            "autoload": {
-                "psr-4": {
-                    "TrafficFlow\\DevToolbox\\": "src/"
-                }
-            },
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -5002,10 +4740,10 @@
             ],
             "description": "Shared lint rules, test setup and GitHub workflows for TrafficFlow WordPress plugins.",
             "support": {
-                "source": "https://github.com/trafficflowhq/dev-toolbox/tree/v1.0.1",
-                "issues": "https://github.com/trafficflowhq/dev-toolbox/issues"
+                "source": "https://github.com/trafficflowhq/trafficflow-dev-toolbox/tree/v2.0.0",
+                "issues": "https://github.com/trafficflowhq/trafficflow-dev-toolbox/issues"
             },
-            "time": "2026-12-04T15:26:02+00:00"
+            "time": "2026-12-04T16:14:18+00:00"
         },
         {
             "name": "webmozart/assert",

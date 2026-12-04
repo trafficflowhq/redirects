@@ -2,14 +2,6 @@
 
 declare( strict_types=1 );
 
-use Brain\Monkey\Functions;
-
-beforeEach(
-	function () {
-		require_once dirname( __DIR__, 2 ) . '/kingnature-redirects.php';
-	}
-);
-
 /**
  * Compile the given rules as if they were stored in the option.
  *
@@ -17,12 +9,10 @@ beforeEach(
  * @return array{exact: array, regex: array}
  */
 function redirects_test_compile( array $rules ): array {
-	Functions\when( 'get_option' )->justReturn(
-		[
-			'next_id' => count( $rules ) + 1,
-			'rules'   => $rules,
-		]
-	);
+	$GLOBALS['redirects_test']['options']['kn_redirects'] = [
+		'next_id' => count( $rules ) + 1,
+		'rules'   => $rules,
+	];
 
 	return kn_redirects_compiled( true );
 }
@@ -58,13 +48,22 @@ dataset(
 it( 'adds a trailing slash only to plain paths', fn( string $path, string $expected ) => expect( kn_redirects_add_slash( $path ) )->toBe( $expected ) )->with( 'slashes' );
 
 it(
-	'treats the shop domains and their subdomains as own hosts',
+	'treats the domain of the home URL and its subdomains as own hosts',
 	function () {
-		expect( kn_redirects_is_own_host( 'kingnature.ch' ) )->toBeTrue()
-			->and( kn_redirects_is_own_host( 'WWW.KINGNATURE.DE' ) )->toBeTrue()
-			->and( kn_redirects_is_own_host( 'niels.dev.kingnature.ch' ) )->toBeTrue()
-			->and( kn_redirects_is_own_host( 'notkingnature.ch' ) )->toBeFalse()
-			->and( kn_redirects_is_own_host( 'example.com' ) )->toBeFalse();
+		expect( kn_redirects_is_own_host( 'example.ch' ) )->toBeTrue()
+			->and( kn_redirects_is_own_host( 'WWW.EXAMPLE.CH' ) )->toBeTrue()
+			->and( kn_redirects_is_own_host( 'test.dev.example.ch' ) )->toBeTrue()
+			->and( kn_redirects_is_own_host( 'notexample.ch' ) )->toBeFalse()
+			->and( kn_redirects_is_own_host( 'example.de' ) )->toBeFalse();
+	}
+);
+
+it(
+	'adds alias domains through the filter',
+	function () {
+		$GLOBALS['redirects_test']['filters']['kn_redirects_own_domains'] = fn( array $domains ) => [ ...$domains, 'Example.de' ];
+
+		expect( kn_redirects_is_own_host( 'www.example.de' ) )->toBeTrue();
 	}
 );
 
@@ -132,7 +131,7 @@ it(
 it(
 	'starts empty when the option is missing or damaged',
 	function () {
-		Functions\when( 'get_option' )->justReturn( 'kaputt' );
+		$GLOBALS['redirects_test']['options']['kn_redirects'] = 'kaputt';
 
 		expect( kn_redirects_data() )->toBe(
 			[

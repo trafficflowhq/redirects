@@ -1,6 +1,8 @@
-# Redirects
+# TrafficFlow Redirects
 
 Path-based 301, 302, 307 and 410 redirects with an admin page, for every domain of one WordPress install.
+
+Plugin folder, text domain and release zip: `trafficflow-redirects`.
 
 ## Requirements
 
@@ -20,11 +22,13 @@ Path-based 301, 302, 307 and 410 redirects with an admin page, for every domain 
     wp kn redirects import
     ```
 
+Full URLs in Yoast count as own when their host is the domain of the home URL or one of its subdomains. Add alias domains of the same install with the filter `kn_redirects_own_domains`.
+
 The rules live in the option `kn_redirects`, so each site keeps its own list. Every redirect the plugin sends carries the header `X-KN-Redirect`.
 
 ## Development
 
-Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/dev-toolbox) at `v1.0.1`.
+Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/trafficflow-dev-toolbox) at `v2.0.0`.
 
 ```bash
 composer install
@@ -34,7 +38,7 @@ composer install
 composer lint:php && composer phpstan && composer test:php
 ```
 
-The code came from the kingnature repo with version 1.0.0. Its lint findings from that day are frozen, so only new code must pass every rule: per rule in `phpcs.xml.dist` and in `phpstan-baseline.neon`. When you fix a finding, remove it from the frozen list.
+The code came from the kingnature repo as «kingnature Redirects» 1.0.0, in the folder `kingnature-redirects`. Its lint findings from that day are frozen, so only new code must pass every rule: per rule in `phpcs.xml.dist` and in `phpstan-baseline.neon`. When you fix a finding, remove it from the frozen list.
 
 ## Release
 
@@ -49,7 +53,7 @@ The code came from the kingnature repo with version 1.0.0. Its lint findings fro
     git push origin v1.0.1
     ```
 
-3. The release workflow builds `kingnature-redirects.zip` and attaches it to the GitHub release. Each shop takes it in its own update PR. Never change the plugin inside a shop repo.
+3. The release workflow builds `trafficflow-redirects.zip` and attaches it to the GitHub release. Each shop takes it in its own update PR. Never change the plugin inside a shop repo.
 
 ## License
 

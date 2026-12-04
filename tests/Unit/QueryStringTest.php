@@ -2,14 +2,6 @@
 
 declare( strict_types=1 );
 
-use Brain\Monkey\Filters;
-
-beforeEach(
-	function () {
-		require_once dirname( __DIR__, 2 ) . '/kingnature-redirects.php';
-	}
-);
-
 dataset(
 	'queries',
 	[
@@ -27,8 +19,13 @@ it( 'keeps the query string of the request on a redirect', fn( string $target, s
 it(
 	'drops the query string when a site turns the filter off',
 	function () {
-		Filters\expectApplied( 'kn_redirects_keep_query' )->once()->with( true, '/neu/', 'utm_source=x' )->andReturn( false );
+		$seen = [];
+		$GLOBALS['redirects_test']['filters']['kn_redirects_keep_query'] = function ( $keep, ...$args ) use ( &$seen ) {
+			$seen = [ $keep, ...$args ];
+			return false;
+		};
 
-		expect( kn_redirects_with_query( '/neu/', 'utm_source=x' ) )->toBe( '/neu/' );
+		expect( kn_redirects_with_query( '/neu/', 'utm_source=x' ) )->toBe( '/neu/' )
+			->and( $seen )->toBe( [ true, '/neu/', 'utm_source=x' ] );
 	}
 );

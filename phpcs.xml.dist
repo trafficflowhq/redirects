@@ -8,7 +8,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="kingnature-redirects"/>
+				<element value="trafficflow-redirects"/>
 			</property>
 		</properties>
 	</rule>
@@ -22,33 +22,33 @@
 
 	<!-- Findings in the code imported from kingnature (1.0.0), frozen. Fix a rule and remove its block. -->
 	<rule ref="Generic.Arrays.DisallowLongArraySyntax.Found">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="Generic.Commenting.DocComment.MissingShort">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="Generic.Formatting.MultipleStatementAlignment.NotSameWarning">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="Squiz.Commenting.BlockComment.NoNewLine">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="Squiz.Commenting.LongConditionClosingComment.Missing">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="Squiz.Commenting.PostStatementComment.Found">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.Security.NonceVerification.Recommended">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.Security.SafeRedirect.wp_redirect_wp_redirect">
-		<exclude-pattern>*/kingnature-redirects.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-redirects.php</exclude-pattern>
 	</rule>
 </ruleset>

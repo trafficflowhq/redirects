@@ -2,6 +2,8 @@
 
 declare( strict_types=1 );
 
-use TrafficFlow\DevToolbox\UnitTestCase;
-
-uses( UnitTestCase::class )->in( 'Unit' );
+uses()->afterEach(
+	function () {
+		unset( $GLOBALS['redirects_test'], $GLOBALS['wpdb'] );
+	}
+)->in( 'Unit' );
