@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: kingnature Redirects
- * Description: Lightweight, path-based 301/302/410 redirect manager with an admin UI. Host-agnostic — rules match on the request path, so they apply to every domain served by this install (kingnature.ch and the .de alias). Includes a one-time importer for legacy Yoast redirects.
- * Version: 1.0.0
+ * Description: Lightweight, path-based 301/302/410 redirect manager with an admin UI. Host-agnostic — rules match on the request path, so they apply to every domain served by this install (kingnature.ch and the .de alias). Keeps the query string of the request, such as campaign parameters. Includes a one-time importer for legacy Yoast redirects.
+ * Version: 1.1.0
  * Author: TrafficFlow
  * License: GPL-2.0-or-later
  * Update URI: false
@@ -130,8 +130,37 @@ function kn_redirects_do( $target, $status ) {
 		exit;
 	}
 	header( 'X-KN-Redirect: kn-redirect' );
-	wp_redirect( $target, (int) $status );
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	wp_redirect( kn_redirects_with_query( $target, (string) wp_parse_url( $uri, PHP_URL_QUERY ) ), (int) $status );
 	exit;
+}
+
+/**
+ * Add the query string of the request to a redirect target, before a fragment.
+ *
+ * The target stays unchanged when the request has no query string, when the
+ * target has a query string of its own, or when the filter
+ * kn_redirects_keep_query returns false.
+ *
+ * @param string $target Redirect target.
+ * @param string $query  Query string of the request, without "?".
+ * @return string
+ */
+function kn_redirects_with_query( $target, $query ) {
+	if ( '' === $query || false !== strpos( $target, '?' ) ) {
+		return $target;
+	}
+
+	if ( ! apply_filters( 'kn_redirects_keep_query', true, $target, $query ) ) {
+		return $target;
+	}
+
+	$hash = strpos( $target, '#' );
+	if ( false === $hash ) {
+		return $target . '?' . $query;
+	}
+
+	return substr( $target, 0, $hash ) . '?' . $query . substr( $target, $hash );
 }
 
 /* ============================================================
