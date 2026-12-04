@@ -14,6 +14,7 @@ Plugin folder, text domain and release zip: `trafficflow-redirects`.
 - **Path-based rules:** a rule matches the request path, so it works on every domain the install serves.
 - **Exact paths and regular expressions:** a regex target may use back-references such as `$1`.
 - **410 Gone:** leave the target empty and choose `410`.
+- **Query string kept:** a redirect keeps the request's query string, such as `utm_*` or `gclid`, unless the target has one of its own. A site turns this off with `add_filter( 'kn_redirects_keep_query', '__return_false' );`.
 - **Admin page:** `Tools` → `Redirects` lists, searches, adds, edits and deletes rules.
 - **Yoast import:** a one-time import of the redirects Yoast SEO Premium still keeps in the database, from the admin page or with WP-CLI:
 
