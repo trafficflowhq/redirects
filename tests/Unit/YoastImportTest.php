@@ -2,14 +2,6 @@
 
 declare( strict_types=1 );
 
-use Brain\Monkey\Functions;
-
-beforeEach(
-	function () {
-		require_once dirname( __DIR__, 2 ) . '/kingnature-redirects.php';
-	}
-);
-
 /**
  * Run the Yoast import against the given Yoast data and stored rules.
  *
@@ -19,8 +11,6 @@ beforeEach(
  * @return array{result: array{imported: int, skipped: int}, saved: array}
  */
 function redirects_test_import( array $base, array $per_post = [], array $rules = [] ): array {
-	$saved = null;
-
 	$GLOBALS['wpdb'] = new class( array_map( 'serialize', $per_post ) ) {
 		public string $postmeta = 'wp_postmeta';
 
@@ -31,38 +21,21 @@ function redirects_test_import( array $base, array $per_post = [], array $rules 
 		}
 	};
 
-	Functions\when( 'get_option' )->alias(
-		function ( string $name ) use ( $base, $rules, &$saved ) {
-			if ( 'wpseo-premium-redirects-base' === $name ) {
-				return $base;
-			}
-			return $saved ?? [
-				'next_id' => count( $rules ) + 1,
-				'rules'   => $rules,
-			];
-		}
-	);
-	Functions\when( 'maybe_unserialize' )->alias( fn( $value ) => unserialize( $value ) );
-	Functions\when( 'update_option' )->alias(
-		function ( string $name, $value ) use ( &$saved ) {
-			$saved = $value;
-			return true;
-		}
-	);
+	$GLOBALS['redirects_test']['options'] = [
+		'wpseo-premium-redirects-base' => $base,
+		'kn_redirects'                 => [
+			'next_id' => count( $rules ) + 1,
+			'rules'   => $rules,
+		],
+	];
 
 	$result = kn_redirects_import_from_yoast();
 
 	return [
 		'result' => $result,
-		'saved'  => $saved,
+		'saved'  => $GLOBALS['redirects_test']['options']['kn_redirects'],
 	];
 }
-
-afterEach(
-	function () {
-		unset( $GLOBALS['wpdb'] );
-	}
-);
 
 it(
 	'imports plain redirects with a trailing slash on the target',
@@ -177,7 +150,7 @@ it(
 					'url'    => '/schleife/',
 				],
 				[
-					'origin' => 'https://www.kingnature.de/eigen',
+					'origin' => 'https://www.example.ch/eigen',
 					'url'    => '/x/',
 				],
 			],

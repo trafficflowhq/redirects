@@ -4,6 +4,6 @@ includes:
 
 parameters:
 	paths:
-		- kingnature-redirects.php
+		- trafficflow-redirects.php
 	scanFiles:
 		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php

@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name: kingnature Redirects
- * Description: Lightweight, path-based 301/302/410 redirect manager with an admin UI. Host-agnostic — rules match on the request path, so they apply to every domain served by this install (kingnature.ch and the .de alias). Includes a one-time importer for legacy Yoast redirects.
+ * Plugin Name: TrafficFlow Redirects
+ * Description: Lightweight, path-based 301/302/410 redirect manager with an admin UI. Host-agnostic — rules match on the request path, so they apply to every domain served by this install. Includes a one-time importer for legacy Yoast redirects.
  * Version: 1.0.0
  * Author: TrafficFlow
  * License: GPL-2.0-or-later
  * Update URI: false
  *
- * @package kingnature
+ * @package TrafficFlowRedirects
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -144,12 +144,29 @@ function kn_redirects_do( $target, $status ) {
  */
 function kn_redirects_is_own_host( $host ) {
 	$host = strtolower( $host );
-	foreach ( array( 'kingnature.ch', 'kingnature.de' ) as $domain ) {
+	foreach ( kn_redirects_own_domains() as $domain ) {
 		if ( $host === $domain || substr( $host, -strlen( '.' . $domain ) ) === '.' . $domain ) {
 			return true;
 		}
 	}
 	return false;
+}
+
+/**
+ * Domains of this site: the host of the home URL without "www.", plus the
+ * domains added through the filter kn_redirects_own_domains, such as alias
+ * domains of the same install.
+ *
+ * @return string[]
+ */
+function kn_redirects_own_domains() {
+	$domains = array();
+	$host    = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( is_string( $host ) && '' !== $host ) {
+		$domains[] = preg_replace( '#^www\.#', '', strtolower( $host ) );
+	}
+
+	return array_map( 'strtolower', (array) apply_filters( 'kn_redirects_own_domains', $domains ) );
 }
 
 /**
@@ -336,7 +353,7 @@ function kn_redirects_admin_page() {
 		$edit = $data['rules'][ (int) $_GET['edit'] ];
 	}
 
-	echo '<div class="wrap"><h1>kingnature Redirects <span style="font-size:13px;color:#666">(' . (int) count( $data['rules'] ) . ' rules)</span></h1>';
+	echo '<div class="wrap"><h1>TrafficFlow Redirects <span style="font-size:13px;color:#666">(' . (int) count( $data['rules'] ) . ' rules)</span></h1>';
 	if ( $notice ) {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $notice ) . '</p></div>';
 	}

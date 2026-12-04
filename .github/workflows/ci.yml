@@ -22,6 +22,6 @@ jobs:
     permissions:
       contents: write
     with:
-      slug: kingnature-redirects
-      main-file: kingnature-redirects.php
+      slug: trafficflow-redirects
+      main-file: trafficflow-redirects.php
       dry-run: true
