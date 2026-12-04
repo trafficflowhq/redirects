@@ -1,0 +1,14 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/release.yml@v2.0.0
+    permissions:
+      contents: write
+    with:
+      slug: trafficflow-redirects
+      main-file: trafficflow-redirects.php

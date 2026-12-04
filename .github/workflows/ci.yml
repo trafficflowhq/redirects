@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [trunk]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/lint.yml@v2.0.0
+  test:
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/test.yml@v2.0.0
+  build:
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/release.yml@v2.0.0
+    permissions:
+      contents: write
+    with:
+      slug: trafficflow-redirects
+      main-file: trafficflow-redirects.php
+      dry-run: true
