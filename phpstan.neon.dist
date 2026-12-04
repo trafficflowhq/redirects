@@ -1,5 +1,5 @@
 includes:
-	- vendor/trafficflowhq/dev-toolbox/phpstan/base.neon
+	- vendor/trafficflowhq/trafficflow-dev-toolbox/phpstan/base.neon
 	- phpstan-baseline.neon
 
 parameters:

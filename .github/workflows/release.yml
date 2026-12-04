@@ -6,7 +6,7 @@ on:
 
 jobs:
   release:
-    uses: trafficflowhq/dev-toolbox/.github/workflows/release.yml@v1.0.1
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/release.yml@v2.0.0
     permissions:
       contents: write
     with:

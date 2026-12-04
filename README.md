@@ -27,7 +27,7 @@ The rules live in the option `kn_redirects`, so each site keeps its own list. Ev
 
 ## Development
 
-Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/dev-toolbox) at `v1.0.1`.
+Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/trafficflow-dev-toolbox) at `v2.0.0`.
 
 ```bash
 composer install

@@ -1,5 +1,5 @@
 {
-	"name": "trafficflowhq/redirects",
+	"name": "trafficflowhq/trafficflow-redirects",
 	"description": "Path-based 301, 302 and 410 redirects with an admin page.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
@@ -12,12 +12,12 @@
 	"repositories": [
 		{
 			"type": "vcs",
-			"url": "https://github.com/trafficflowhq/dev-toolbox"
+			"url": "https://github.com/trafficflowhq/trafficflow-dev-toolbox"
 		}
 	],
 	"require-dev": {
 		"php-stubs/wp-cli-stubs": "^2.11",
-		"trafficflowhq/dev-toolbox": "1.0.1"
+		"trafficflowhq/trafficflow-dev-toolbox": "2.0.0"
 	},
 	"config": {
 		"allow-plugins": {

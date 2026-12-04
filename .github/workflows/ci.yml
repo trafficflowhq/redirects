@@ -14,11 +14,11 @@ permissions:
 
 jobs:
   lint:
-    uses: trafficflowhq/dev-toolbox/.github/workflows/lint.yml@v1.0.1
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/lint.yml@v2.0.0
   test:
-    uses: trafficflowhq/dev-toolbox/.github/workflows/test.yml@v1.0.1
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/test.yml@v2.0.0
   build:
-    uses: trafficflowhq/dev-toolbox/.github/workflows/release.yml@v1.0.1
+    uses: trafficflowhq/trafficflow-dev-toolbox/.github/workflows/release.yml@v2.0.0
     permissions:
       contents: write
     with:
